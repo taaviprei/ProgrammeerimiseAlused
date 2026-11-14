@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Kodutöö_1/1.0.0": {
+        "runtime": {
+          "Kodutöö_1.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Kodutöö_1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
