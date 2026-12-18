@@ -4,7 +4,8 @@
     {
         static void Main(string[] args)
         {
-            int ComputerNumber = 5;
+            Random rnd = new Random();
+            int ComputerNumber = rnd.Next(1, 11);
             int UserNumber = 0;
             while (ComputerNumber != UserNumber)
             {
