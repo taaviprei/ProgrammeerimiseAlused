@@ -59,7 +59,9 @@ namespace Kodutöö_2
             }
 
             var result = uudised
-            .OrderByDescending(p => DateTime.Parse(p.PubDate))
+            .OrderByDescending(p => DateTime.TryParse(p.PubDate, out DateTime date)
+                ? date
+                : DateTime.MinValue)
             .Take(20)
             .ToList();
             Console.WriteLine(result.Count());
@@ -68,10 +70,10 @@ namespace Kodutöö_2
                 {
                     await writer.WriteLineAsync("<li>");
                     await writer.WriteLineAsync("   <article>");
-                    await writer.WriteLineAsync($"       <h2><a href =\"{uudis.Link}\">{uudis.Title}</a></h2>");
-                    await writer.WriteLineAsync($"       <p>{uudis.Description}</p>");
-                    await writer.WriteLineAsync($"       <p>{uudis.Publication}</p>");
-                    await writer.WriteLineAsync($"       <small>{uudis.PubDate}</small>");
+                    await writer.WriteLineAsync($"       <h2><a href =\"{uudis.Link}\">{WebUtility.HtmlEncode(uudis.Title)}</a></h2>");
+                    await writer.WriteLineAsync($"       <p>{WebUtility.HtmlEncode(uudis.Description)}</p>");
+                    await writer.WriteLineAsync($"       <p>{WebUtility.HtmlEncode(uudis.Publication)}</p>");
+                    await writer.WriteLineAsync($"       <small>{WebUtility.HtmlEncode(uudis.PubDate)}</small>");
                     await writer.WriteLineAsync("   </article>");
                     await writer.WriteLineAsync("</li>");
                 }
