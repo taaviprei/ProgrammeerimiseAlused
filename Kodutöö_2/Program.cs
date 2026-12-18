@@ -1,14 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
+﻿using System.Net;
 using System.Text;
-using System.Xml;
 using System.Xml.Linq;
-//using System.Xml.Serialization;
-//using static System.Net.WebRequestMethods;
 namespace Kodutöö_2
 {
       public class RssItem
@@ -24,9 +16,9 @@ namespace Kodutöö_2
       
         static async Task Main(string[] args)
         {
-            string path = AppDomain.CurrentDomain.BaseDirectory;
+            string path = AppDomain.CurrentDomain.BaseDirectory; //output.html fail pannakse bin\Debug\net10.0 kausta
             using HttpClient client = new HttpClient();
-            string[] sources = { "https://feeds.feedburner.com/aripaev-rss", "https://www.postimees.ee/rss", "https://www.err.ee/rss" };
+            string[] sources = { "https://feeds.feedburner.com/aripaev-rss", "https://www.postimees.ee/rss", "https://www.err.ee/rss", "https://online.le.ee/feed/" };
 
             using FileStream filestream = new FileStream(path + "output.html", FileMode.Create);
             StreamWriter streamWriter = new(filestream, Encoding.UTF8);
